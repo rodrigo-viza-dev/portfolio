@@ -1,16 +1,27 @@
 ---
+import { t } from "../i18n/translations";
+
 interface Props {
   title?: string;
   lang?: "en" | "es";
+  canonicalPath?: string;
 }
 
-const { title = "Rodrigo Viza | Product Engineer", lang = "en" } = Astro.props;
+const {
+  title = "Rodrigo Viza | Full Stack & Mobile Developer",
+  lang = "en",
+  canonicalPath,
+} = Astro.props;
+const description = t(lang, "meta_description");
+const site = Astro.site ?? new URL("https://rodrigo-viza.pages.dev");
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
+const ogImage = new URL("/preview.png", site).href;
 const altLang = lang === "en" ? "es" : "en";
 const altLangLabel = lang === "en" ? "ES" : "EN";
 
 const navLabels = {
-  en: { about: "About", work: "Work", contact: "Contact" },
-  es: { about: "Sobre Mí", work: "Proyectos", contact: "Contacto" },
+  en: { about: "About", experience: "Experience", work: "Work", contact: "Contact" },
+  es: { about: "Sobre Mí", experience: "Experiencia", work: "Proyectos", contact: "Contacto" },
 };
 ---
 
@@ -20,10 +31,18 @@ const navLabels = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
-    <meta
-      name="description"
-      content="Portfolio of Rodrigo Viza, Product Engineer and Systems Engineering Student."
-    />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={new URL("/es/", site).href} />
+    <link rel="alternate" hreflang="en" href={new URL("/en/", site).href} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === "es" ? "es_PE" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050505" />
 
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <!-- Typography: Manrope (Headings) & Inter (Body) -->
@@ -40,6 +59,7 @@ const navLabels = {
       <div class="logo">RV.</div>
       <div class="nav-links">
         <a href="#about">{navLabels[lang].about}</a>
+        <a href="#experience">{navLabels[lang].experience}</a>
         <a href="#projects">{navLabels[lang].work}</a>
         <a href="#contact">{navLabels[lang].contact}</a>
         <a href={`/${altLang}/`}>{altLangLabel}</a>
@@ -123,7 +143,7 @@ const navLabels = {
               </svg>
             </a>
             <a
-              href="https://github.com/imlosing07"
+              href="https://github.com/rodrigo-viza-dev"
               target="_blank"
               rel="noopener noreferrer"
               class="social-link github"
@@ -183,7 +203,7 @@ const navLabels = {
         </div>
 
         <div style="margin-top: 4rem; color: #333; font-size: 0.8rem;">
-          &copy; 2025 Rodrigo Viza. Built with Astro.
+          &copy; 2026 Rodrigo Viza. Built with Astro · Deployed on Cloudflare.
         </div>
       </div>
     </footer>
@@ -779,6 +799,12 @@ const navLabels = {
   }
 
   /* --- RESPONSIVE --- */
+  @media (max-width: 520px) {
+    .nav-links a[href="#about"],
+    .nav-links a[href="#experience"] {
+      display: none;
+    }
+  }
   @media (max-width: 768px) {
     .grid-12 {
       display: block;
@@ -807,7 +833,31 @@ const navLabels = {
     }
     .hero-roles {
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.35rem;
+    }
+    .hero-roles span:nth-child(even) {
+      display: none;
+    }
+    .hero {
+      height: auto;
+      min-height: 100vh;
+      padding-top: 7rem;
+      padding-bottom: 3rem;
+    }
+    .scroll-indicator {
+      display: none;
+    }
+    .about-text {
+      font-size: 1.15rem;
+    }
+    nav {
+      padding: 1.25rem var(--spacing-container);
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(8px);
+      mix-blend-mode: normal;
+    }
+    .nav-links {
+      gap: 1.1rem;
     }
     .footer-content {
       flex-direction: column;

@@ -28,8 +28,8 @@ export const projects: Project[] = [
     category: { en: "E-Commerce", es: "E-Commerce" },
     title: "SneakerShooes",
     description: {
-      en: "High-performance e-commerce storefront for sneakers. Full-stack application with cart system, favorites, product filtering, and Vercel deployment.",
-      es: "Tienda de zapatillas de alto rendimiento. Aplicación full-stack con sistema de carrito, favoritos, filtrado de productos y despliegue en Vercel.",
+      en: "Full stack sneaker store: authentication (login, sign-up and OAuth), catalog with filters and pagination, cart with global state, Stripe checkout and an admin dashboard. Next.js 15 App Router, React 19 and Prisma.",
+      es: "Tienda de zapatillas full stack: autenticación (login, registro y OAuth), catálogo con filtros y paginación, carrito con estado global, checkout con Stripe y panel administrativo. Next.js 15 App Router, React 19 y Prisma.",
     },
     images: [
       "/projects/sneakershooesHome.webp",
@@ -37,7 +37,7 @@ export const projects: Project[] = [
       "/projects/sneakershooesCarrito.webp",
       "/projects/sneakershooesFavorites.webp",
     ],
-    tags: ["Next.js", "TypeScript", "React", "Vercel"],
+    tags: ["Next.js", "TypeScript", "React", "Prisma", "Stripe", "Tailwind CSS"],
     links: [
       {
         type: "demo",
@@ -46,7 +46,50 @@ export const projects: Project[] = [
       },
       {
         type: "repo",
-        url: "https://github.com/imlosing07/SneakerShooes",
+        url: "https://github.com/rodrigo-viza-dev/SneakerShooes",
+        label: { en: "GitHub", es: "GitHub" },
+      },
+    ],
+  },
+  {
+    id: "ssp-unsa",
+    year: "2026",
+    category: { en: "GovTech / University", es: "GovTech / Universidad" },
+    title: "SSP · Internship Tracking UNSA",
+    description: {
+      en: "Web platform that digitizes pre-professional internship tracking (attendance, reports and follow-up) for UNSA's School of Communication Sciences. Team of 7 using Scrum and PMBOK 7; I built the PrácticasCC mobile app increments.",
+      es: "Plataforma web que digitaliza el seguimiento de prácticas preprofesionales (asistencia, informes y seguimiento) de la Escuela de Ciencias de la Comunicación de la UNSA. Equipo de 7 con Scrum y PMBOK 7; desarrollé los incrementos de la app móvil PrácticasCC.",
+    },
+    images: ["/projects/sspLogin.webp"],
+    tags: ["Web", "Mobile", "Scrum", "PMBOK 7"],
+    links: [
+      {
+        type: "demo",
+        url: "https://cs-comunicacion.vercel.app/",
+        label: { en: "Live Demo →", es: "Demo en Vivo →" },
+      },
+    ],
+  },
+  {
+    id: "coppertrace",
+    year: "2026",
+    category: { en: "Mining / Traceability", es: "Minería / Trazabilidad" },
+    title: "CopperTrace",
+    description: {
+      en: "Blockchain-inspired chain-of-custody prototype for copper ore lots: every record is chained with SHA-256 hashes, so any retroactive tampering is detected. Streamlit dashboard with simulated data.",
+      es: "Prototipo de cadena de custodia inspirado en blockchain para lotes de mineral de cobre: cada registro se encadena con hashes SHA-256, así que cualquier alteración retroactiva se detecta. Dashboard en Streamlit con datos simulados.",
+    },
+    images: ["/projects/copperTraceDashboard.webp"],
+    tags: ["Python", "Streamlit", "SHA-256"],
+    links: [
+      {
+        type: "demo",
+        url: "https://cuppertrace-w6skmszvkv9va6urqglf3x.streamlit.app/",
+        label: { en: "Live Demo →", es: "Demo en Vivo →" },
+      },
+      {
+        type: "repo",
+        url: "https://github.com/rodrigo-viza-dev/cupperTrace",
         label: { en: "GitHub", es: "GitHub" },
       },
     ],
@@ -83,6 +126,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "purrfect-glow",
+    year: "2026",
+    category: { en: "E-Commerce", es: "E-Commerce" },
+    title: "The Purrfect Glow",
+    description: {
+      en: "K-Beauty skincare catalog with skin-type navigation, category filters, favorites and cart, plus WhatsApp ordering.",
+      es: "Catálogo de skincare coreano con navegación por tipo de piel, filtros por categoría, favoritos, carrito y pedidos por WhatsApp.",
+    },
+    images: ["/projects/purrfectGlowHome.webp", "/projects/purrfectGlowCatalog.webp"],
+    tags: ["Next.js", "React", "Vercel"],
+    links: [
+      {
+        type: "demo",
+        url: "https://the-purrfect-glow.vercel.app/",
+        label: { en: "Live Demo →", es: "Demo en Vivo →" },
+      },
+    ],
+  },
+  {
     id: "lexia",
     year: "2025",
     category: { en: "EdTech / Hackathon", es: "EdTech / Hackathon" },
@@ -91,16 +153,10 @@ export const projects: Project[] = [
       en: "AI-powered platform generating inclusive pictographic stories for children with learning difficulties. Built for Hack4Edu 2025.",
       es: "Plataforma con IA que genera cuentos pictográficos inclusivos para niños con dificultades de aprendizaje. Creado para Hack4Edu 2025.",
     },
-    images: ["/projects/lexia1.jpg", "/projects/lexia2.jpg"],
+    images: ["/projects/lexia1.webp", "/projects/lexia2.webp"],
     logo: "/projects/lexiaLOGO.webp",
     tags: ["Next.js", "Python", "FastAPI", "AI"],
-    links: [
-      {
-        type: "repo",
-        url: "https://github.com/imlosing07/educuentos",
-        label: { en: "GitHub", es: "GitHub" },
-      },
-    ],
+    links: [],
   },
   {
     id: "glassfish-appshop",
@@ -120,7 +176,7 @@ export const projects: Project[] = [
     links: [
       {
         type: "repo",
-        url: "https://github.com/imlosing07/GlassFish-AppShop",
+        url: "https://github.com/rodrigo-viza-dev/GlassFish-AppShop",
         label: { en: "GitHub", es: "GitHub" },
       },
     ],

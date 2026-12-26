@@ -1,4 +1,12 @@
 ---
-// Redirect to default language (English)
-return Astro.redirect("/es/");
+// Spanish is the default locale and is served at the root.
+import Layout from "../layouts/Layout.astro";
+import Home from "../components/Home.astro";
+import { t } from "../i18n/translations";
+
+const lang = "es";
 ---
+
+<Layout lang={lang} title={t(lang, "meta_title")} canonicalPath="/es/">
+  <Home lang={lang} />
+</Layout>

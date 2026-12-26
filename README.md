@@ -20,7 +20,7 @@ Portfolio personal moderno y minimalista de desarrollador, construido con Astro.
 - **Framework**: [Astro](https://astro.build/)
 - **Estilos**: CSS Variables + Animaciones nativas
 - **Fuentes**: Manrope (Headings) + Inter (Body) via Google Fonts
-- **Hosting**: Listo para Vercel/Netlify
+- **Hosting**: Cloudflare Pages
 
 ## 📁 Estructura del Proyecto
 
