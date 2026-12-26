@@ -13,7 +13,7 @@ const {
   canonicalPath,
 } = Astro.props;
 const description = t(lang, "meta_description");
-const site = Astro.site ?? new URL("https://rodrigo-viza.lkira9657.workers.dev");
+const site = Astro.site ?? new URL("https://portfolio.lkira9657.workers.dev");
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
 const ogImage = new URL("/preview.png", site).href;
 const altLang = lang === "en" ? "es" : "en";
