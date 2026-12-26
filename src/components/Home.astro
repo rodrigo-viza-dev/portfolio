@@ -1,0 +1,397 @@
+---
+import ProjectList from "./ProjectList.astro";
+import { t, type Lang } from "../i18n/translations";
+import { experience, highlights } from "../data/experience";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const skills = {
+  backend: ["Java", "Spring Boot", "Python", "PostgreSQL", "Supabase", "Docker"],
+  mobile: ["Kotlin", "Jetpack Compose", "React Native", "Room", "MVVM", "Clean Architecture"],
+  frontend: ["React", "Next.js", "TypeScript", "Astro", "Tailwind CSS"],
+  tools: ["Git", "Linux", "Vercel", "Cloudflare", "Scrum", t(lang, "system_design")],
+};
+---
+
+<!-- HERO -->
+<section class="hero container">
+  <div class="hero-content reveal-on-scroll">
+    <span class="availability"><span class="pulse-dot"></span>{t(lang, "availability")}</span>
+    <h1 class="text-huge">Rodrigo Viza</h1>
+    <div class="hero-roles">
+      <span>{t(lang, "role1")}</span>
+      <span>/</span>
+      <span>{t(lang, "role2")}</span>
+      <span>/</span>
+      <span>{t(lang, "role3")}</span>
+    </div>
+  </div>
+  <div id="about" class="about-text reveal-on-scroll">
+    <span class="text-overline">{t(lang, "about_title")}</span>
+    <p>{t(lang, "bio")}</p>
+    <div class="hero-actions">
+      <a href="/CV_RodrigoViza_2026.pdf" class="btn-outline btn-solid">{t(lang, "download_cv")}</a>
+      <a href="#projects" class="btn-outline">{t(lang, "view_projects")}</a>
+      <a href="https://github.com/rodrigo-viza-dev" target="_blank" rel="noopener noreferrer" class="btn-outline btn-ghost">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">Scroll</div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section class="container highlights reveal-on-scroll" aria-label={t(lang, "highlights_title")}>
+  {
+    highlights.map((h) => (
+      <div class="highlight">
+        <span class="highlight-value">{h.value[lang]}</span>
+        <span class="highlight-label">{h.label[lang]}</span>
+      </div>
+    ))
+  }
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="container section-padding experience-section">
+  <div class="reveal-on-scroll" style="margin-bottom: 3rem;">
+    <span class="text-overline">{t(lang, "experience_title")}</span>
+    <h2 class="text-large">{t(lang, "experience_heading")}</h2>
+  </div>
+
+  <ol class="timeline">
+    {
+      experience.map((job) => (
+        <li class="timeline-item reveal-on-scroll">
+          <div class="timeline-meta">
+            <span class="timeline-period">{job.period[lang]}</span>
+            <span class="timeline-place">{job.place[lang]}</span>
+            {job.current && <span class="timeline-current">{t(lang, "current")}</span>}
+          </div>
+          <div class="timeline-body">
+            <h3 class="timeline-role">{job.role[lang]}</h3>
+            <span class="timeline-org">{job.org}</span>
+            <ul class="timeline-points">
+              {job.points[lang].map((p) => <li>{p}</li>)}
+            </ul>
+            <div class="timeline-tags">
+              {job.tags.map((tag) => <span class="tag">{tag}</span>)}
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="container section-padding">
+  <div class="reveal-on-scroll" style="margin-bottom: 4rem;">
+    <span class="text-overline">{t(lang, "projects_title")}</span>
+    <h2 class="text-large">{t(lang, "projects_heading")}</h2>
+  </div>
+
+  <div class="projects-list">
+    <ProjectList lang={lang} />
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="container section-padding skills-section">
+  <div class="skills-header reveal-on-scroll">
+    <span class="text-overline">{t(lang, "skills_title")}</span>
+    <h2 class="skills-subtitle">{t(lang, "skills_subtitle")}</h2>
+  </div>
+
+  <div class="skills-container reveal-on-scroll">
+    {
+      Object.entries(skills).map(([group, items]) => (
+        <div class="skills-row">
+          {items.map((s) => <span class={`skill-chip ${group}`}>{s}</span>)}
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  /* --- HERO ADDITIONS --- */
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--accent-neon);
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    background: rgba(0, 255, 136, 0.06);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-neon);
+    box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.6);
+    animation: pulseDot 2s infinite;
+  }
+
+  @keyframes pulseDot {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.6); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .hero-actions .btn-outline {
+    margin-top: 0;
+  }
+
+  .btn-solid {
+    background: var(--accent-neon);
+    color: var(--bg-color);
+    font-weight: 600;
+  }
+
+  .btn-ghost {
+    border-color: var(--border-subtle);
+    color: var(--text-main);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg-color);
+  }
+
+  /* --- HIGHLIGHTS --- */
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .highlight {
+    padding: 2.5rem 1.5rem;
+    border-right: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .highlight:last-child {
+    border-right: none;
+  }
+
+  .highlight-value {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+
+  .highlight-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  /* --- EXPERIENCE --- */
+  .experience-section {
+    padding-top: 6rem;
+    padding-bottom: 4rem;
+  }
+
+  .timeline {
+    list-style: none;
+    border-left: 1px solid var(--border-subtle);
+    margin-left: 0.5rem;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    padding: 0 0 3rem 2rem;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 0.45rem;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: 2px solid var(--accent-neon);
+    box-shadow: var(--glow-neon);
+  }
+
+  .timeline-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .timeline-period {
+    color: var(--accent-neon);
+    font-weight: 500;
+  }
+
+  .timeline-place {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .timeline-current {
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--accent-neon);
+    color: var(--bg-color);
+  }
+
+  .timeline-role {
+    font-size: 1.35rem;
+  }
+
+  .timeline-org {
+    display: block;
+    color: var(--text-main);
+    opacity: 0.8;
+    margin-bottom: 1rem;
+  }
+
+  .timeline-points {
+    list-style: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .timeline-points li {
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .timeline-points li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--accent-neon);
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  /* --- SKILLS --- */
+  .skills-section {
+    background: linear-gradient(180deg, #080808 0%, var(--bg-color) 100%);
+    padding: 4rem var(--spacing-container);
+  }
+
+  .skills-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .skills-subtitle {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 600;
+    color: var(--accent-neon);
+    text-shadow: var(--glow-neon);
+    margin-top: 0.5rem;
+  }
+
+  .skills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .skills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.02);
+    cursor: default;
+  }
+
+  .skill-chip.backend { color: #00d9ff; border: 1px solid #00d9ff; box-shadow: 0 0 12px rgba(0, 217, 255, 0.25); }
+  .skill-chip.mobile { color: #a855f7; border: 1px solid #a855f7; box-shadow: 0 0 12px rgba(168, 85, 247, 0.25); }
+  .skill-chip.frontend { color: var(--accent-neon); border: 1px solid var(--accent-neon); box-shadow: 0 0 12px rgba(0, 255, 136, 0.25); }
+  .skill-chip.tools { color: #f59e0b; border: 1px solid #f59e0b; box-shadow: 0 0 12px rgba(245, 158, 11, 0.25); }
+
+  .skill-chip:hover {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+  }
+
+  @media (max-width: 900px) {
+    .highlights {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .highlight:nth-child(2) {
+      border-right: none;
+    }
+    .highlight:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .timeline-item {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .skills-section {
+      padding: 3rem var(--spacing-container);
+    }
+    .skill-chip {
+      padding: 6px 14px;
+      font-size: 0.8rem;
+    }
+    .highlight {
+      padding: 1.5rem 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pulse-dot {
+      animation: none;
+    }
+  }
+</style>
