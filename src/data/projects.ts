@@ -22,6 +22,26 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: "tumueble",
+    featured: true,
+    year: "2026",
+    category: { en: "Local Business / 3D", es: "Negocio Local / 3D" },
+    title: "TUMUEBLE",
+    description: {
+      en: "Website for a furniture workshop in Arequipa that sells without middlemen. Real catalog with photos and video, and a Three.js 3D simulator where customers enter their room size, drag the sofa, change the fabric and see whether it fits. Sales go through prefilled WhatsApp messages. Static site on Cloudflare Workers at zero hosting cost.",
+      es: "Web de un taller de muebles de Arequipa que vende sin intermediarios. Catálogo real con fotos y video, y un simulador 3D en Three.js donde el cliente pone las medidas de su sala, mueve el mueble, cambia la tela y ve si entra. Las ventas llegan por WhatsApp con el mensaje ya escrito. Sitio estático en Cloudflare Workers con costo de hosting cero.",
+    },
+    images: ["/projects/tumuebleSimulador.webp", "/projects/tumuebleHome.webp"],
+    tags: ["Astro", "Three.js", "Cloudflare"],
+    links: [
+      {
+        type: "demo",
+        url: "https://tumueble-web.lkira9657.workers.dev/",
+        label: { en: "Live Site →", es: "Sitio en Vivo →" },
+      },
+    ],
+  },
+  {
     id: "sneakershooes",
     year: "2024",
     featured: true,
